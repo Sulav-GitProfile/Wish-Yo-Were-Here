@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121110" />
+  <title>Wish You Were Here — Pixel Study</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="backdrop" aria-hidden="true"></canvas>
+
+  <main class="scene">
+    <figure class="prism-art">
+      <canvas
+        id="prism"
+        role="img"
+        aria-label="A square-pixel prism splitting a white beam of light into seven rainbow colours."
+      ></canvas>
+      <canvas id="prism-rays" aria-hidden="true"></canvas>
+    </figure>
+
+    <div class="lockup">
+      <figure class="artwork">
+        <canvas
+          id="mosaic"
+          role="img"
+          aria-label="The two figures from the Wish You Were Here artwork, shaking hands with the man on the right engulfed in flames, rebuilt from moderately large square pixels over a matching pixelated wall background."
+        ></canvas>
+      </figure>
+
+      <div class="album-title">
+        <canvas
+          id="title"
+          role="img"
+          aria-label="WISH YOU WERE HERE"
+        ></canvas>
+      </div>
+    </div>
+
+    <div class="jar-float">
+      <figure class="fish-jar">
+        <canvas
+          id="jar"
+          role="img"
+          aria-label="A round glass fishbowl holding two golden fish facing each other, rebuilt from square pixels."
+        ></canvas>
+        <canvas id="fish-swim" aria-hidden="true"></canvas>
+      </figure>
+    </div>
+  </main>
+
+  <canvas id="pixel-glow" aria-hidden="true"></canvas>
+  <canvas id="pixel-reveal" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>

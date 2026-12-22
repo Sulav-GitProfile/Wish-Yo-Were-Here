@@ -1,0 +1,294 @@
+:root {
+  color-scheme: dark;
+  --scene-pad: clamp(12px, 3.4vmin, 52px);
+  --jar-top: clamp(12px, 2.6vmin, 32px);
+  --jar-right: clamp(12px, 2.6vmin, 32px);
+  --jar-shift-left: clamp(36px, 3.2vw, 46px);
+  --jar-shift-down: clamp(8px, 1.4vmin, 12px);
+  --jar-width: clamp(88px, 18.9vw, 246px);
+  --jar-height: calc(var(--jar-width) * 596 / 585);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+html {
+  background: #121110;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: #121110;
+  /* Progressive fallback only; the opaque pixelated canvas covers it once ready. */
+  background-image: url("Background.jpg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The pixelated wall spans the whole viewport, behind everything else. */
+#backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-ready #backdrop {
+  opacity: 1;
+}
+
+.pixel-reveal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.pixel-glow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--scene-pad);
+}
+
+.prism-art {
+  position: absolute;
+  top: var(--scene-pad);
+  left: var(--scene-pad);
+  z-index: 2;
+  margin: 0;
+  width: min(
+    clamp(190px, 34vw, 430px),
+    calc(100vw - var(--scene-pad) - var(--jar-width) - var(--jar-right) - var(--scene-pad))
+  );
+  aspect-ratio: 25 / 8;
+  pointer-events: none;
+}
+
+#prism {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  user-select: none;
+  filter: brightness(1.12) contrast(1.18);
+}
+
+#prism-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  filter: saturate(1.8) contrast(1.22) brightness(1.16);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Album artwork and pixel title form one centered lockup. */
+.lockup {
+  --art-w: min(84vw, calc(79vh * 702 / 960));
+  --art-w: min(84vw, calc(79svh * 702 / 960));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.8vh, 20px);
+  gap: clamp(10px, 1.8svh, 20px);
+}
+
+/* The artwork keeps the proportions and placement of Album.jpg, but only the
+   cut-out figures are drawn. Its frame is completely transparent. Slightly
+   reduced from 86vh to leave room for the pixel title underneath. */
+.artwork {
+  position: relative;
+  margin: 0;
+  width: var(--art-w);
+  aspect-ratio: 702 / 960;
+  opacity: 0;
+  transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-ready .artwork {
+  opacity: 1;
+}
+
+#mosaic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  user-select: none;
+  pointer-events: none;
+  /* A silhouette shadow, not a card shadow: the wall shows through everywhere
+     the cut-out is transparent. */
+  filter:
+    brightness(1.12)
+    contrast(1.18)
+    drop-shadow(0 1px 2px rgba(16, 13, 10, 0.14))
+    drop-shadow(0 8px 12px rgba(16, 13, 10, 0.15));
+}
+
+.fire-pixels {
+  filter: brightness(1.12) contrast(1.18);
+}
+
+/* Pixel-built black title directly under the artwork. 89 x 9 cells; capped at
+   7px cells (623px wide) so its pixels stay matched to the rest of the mosaic. */
+.album-title {
+  position: relative;
+  width: min(var(--art-w), 623px);
+  aspect-ratio: 89 / 9;
+  opacity: 0;
+  transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+body.is-ready .album-title {
+  opacity: 1;
+}
+
+#title {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  user-select: none;
+  pointer-events: none;
+  filter:
+    brightness(1.12)
+    contrast(1.18)
+    drop-shadow(0 2px 2px rgba(16, 13, 10, 0.16));
+}
+
+/* Golden fish jar anchored in the top-right corner. */
+.jar-float {
+  position: absolute;
+  top: calc(var(--jar-top) + var(--jar-shift-down));
+  right: calc(var(--jar-right) + var(--jar-shift-left));
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fish-jar {
+  position: relative;
+  margin: 0;
+  width: var(--jar-width);
+  aspect-ratio: 585 / 596;
+  opacity: 0;
+  transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+  will-change: opacity;
+}
+
+body.is-ready .fish-jar {
+  opacity: 1;
+}
+
+body.is-ready.pixel-reveal-active #backdrop,
+body.is-ready.pixel-reveal-active .artwork,
+body.is-ready.pixel-reveal-active .album-title,
+body.is-ready.pixel-reveal-active .fish-jar {
+  opacity: 1;
+  transition: none;
+}
+
+#jar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  user-select: none;
+  pointer-events: none;
+  filter:
+    brightness(1.12)
+    contrast(1.18)
+    drop-shadow(0 1px 2px rgba(16, 13, 10, 0.14))
+    drop-shadow(0 7px 10px rgba(16, 13, 10, 0.16));
+}
+
+#fish-swim {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  image-rendering: pixelated;
+  pointer-events: none;
+  filter: brightness(1.12) contrast(1.18);
+}
+
+/* On portrait screens the jar sits above the artwork instead of beside it:
+   reserve its height at the top and size the lockup to the space below so
+   the figures and flames never hide behind the bowl. */
+@media (orientation: portrait) {
+  .scene {
+    padding-top: calc(var(--jar-top) + var(--jar-height) + clamp(10px, 2vh, 22px));
+    padding-top: calc(var(--jar-top) + var(--jar-height) + clamp(10px, 2svh, 22px));
+  }
+
+  .lockup {
+    --art-w: min(
+      84vw,
+      calc(79vh * 702 / 960),
+      calc(
+        (100vh - var(--jar-top) - var(--jar-height) - clamp(10px, 2vh, 22px) -
+              var(--scene-pad) - clamp(10px, 1.8vh, 20px) - 54px) * 702 / 960
+      )
+    );
+    --art-w: min(
+      84vw,
+      calc(79svh * 702 / 960),
+      calc(
+        (100svh - var(--jar-top) - var(--jar-height) - clamp(10px, 2svh, 22px) -
+              var(--scene-pad) - clamp(10px, 1.8svh, 20px) - 54px) * 702 / 960
+      )
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #backdrop,
+  .artwork,
+  .album-title,
+  .fish-jar {
+    transition-duration: 0.4s;
+    transition-delay: 0s;
+  }
+}
